@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paola Morosini · Lifting manuale del viso</title>
+<meta name="description" content="Lifting manuale del viso a Bienno: tecniche manuali per ridare luce alla pelle, sostenere i tratti del viso e attenuare le rughe di espressione. Prenota la prima seduta su WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paolamorosini.it/">
+<meta property="og:title" content="Paola Morosini · Lifting manuale del viso">
+<meta property="og:description" content="Tecniche manuali per ridare luce alla pelle, sostenere i tratti del viso e attenuare le rughe di espressione. A Bienno.">
+<meta property="og:image" content="https://paolamorosini.it/img/anteprima-link.jpg">
+<meta property="og:locale" content="it_IT">
+<link rel="icon" type="image/png" href="img/icona.png">
+<link rel="apple-touch-icon" href="img/icona-apple.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --petrolio:#034752;
+    --petrolio-chiaro:#1F7A85;
+    --muro:#F1EEEA;
+    --testo:#22343A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--muro);color:var(--testo);font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased}
+
+  /* ---------- APERTURA ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+  .hero-logo{display:flex;justify-content:center;padding:20px 24px 8px;position:relative;z-index:2}
+  .hero-logo img{width:128px;height:auto}
+
+  .hero-corpo{flex:1;display:flex;flex-direction:column}
+  .hero-foto{position:absolute;inset:0;z-index:0}
+  .hero-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+  .hero-foto::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(3,71,82,0) 46%,rgba(3,71,82,.55) 66%,rgba(3,71,82,.86) 100%)}
+
+  .hero-testo{position:relative;z-index:2;margin-top:auto;padding:0 28px 34px;color:#fff}
+  .titolo{font-weight:400;line-height:1}
+  .titolo .riga1{display:block;font-family:'Manrope',sans-serif;font-size:30px;letter-spacing:.5px}
+  .titolo .riga2{display:block;font-family:'Manrope',sans-serif;font-size:42px;letter-spacing:.5px;margin-top:6px}
+  .titolo .riga3{display:block;font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;margin-top:6px}
+  .sottotitolo{font-size:15px;line-height:1.55;margin-top:18px;max-width:34em;color:#EEF5F6}
+  .durata{font-size:15px;line-height:1.5;margin-top:10px;font-weight:600;color:#fff}
+  .pulsante{display:block;margin-top:24px;padding:15px 22px;border-radius:40px;text-align:center;text-decoration:none;
+    font-family:'Montserrat',sans-serif;font-weight:600;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;
+    background:#fff;color:var(--petrolio)}
+
+
+  /* ---------- SEZIONI ---------- */
+  .sez{padding:64px 28px}
+  .sez-int{max-width:620px;margin:0 auto}
+  .sez--chiara{background:#fff}
+  .sez--muro{background:var(--muro)}
+  .sez--ottanio{background:var(--petrolio);color:#fff}
+  .occhiello{font-family:'Montserrat',sans-serif;font-weight:600;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--petrolio-chiaro);margin-bottom:14px}
+  .sez--ottanio .occhiello{color:#7FB6BB}
+  .sez h2{font-family:'Manrope',sans-serif;font-weight:400;font-size:30px;line-height:1.15;color:var(--petrolio);margin-bottom:20px}
+  .sez--ottanio h2{color:#fff}
+  .sez p{font-size:16px;line-height:1.65;margin-bottom:14px}
+  .sez p.forte{font-family:'Manrope',sans-serif;font-size:21px;line-height:1.35;color:var(--petrolio);margin-top:22px}
+  .segni{list-style:none;margin:6px 0 22px}
+  .segni li{position:relative;padding:12px 0 12px 26px;border-bottom:1px solid rgba(3,71,82,.12);font-size:16px;line-height:1.5}
+  .segni li::before{content:"";position:absolute;left:2px;top:20px;width:9px;height:9px;border-radius:50%;background:var(--petrolio-chiaro)}
+  .foto-sez{margin:26px -28px;height:380px;overflow:hidden}
+  .foto-sez img{width:100%;height:100%;object-fit:cover}
+  .tratti{display:grid;gap:12px;margin-top:22px}
+  .tratto{background:#fff;border-radius:14px;padding:16px 18px}
+  .tratto b{display:block;font-family:'Manrope',sans-serif;font-weight:400;font-size:19px;color:var(--petrolio);margin-bottom:4px}
+  .tratto span{font-size:15px;line-height:1.5}
+  .benefici{display:grid;gap:22px;margin-top:8px}
+  .beneficio{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+  .beneficio .num{font-family:'Manrope',sans-serif;font-size:28px;line-height:1;color:var(--petrolio-chiaro)}
+  .beneficio b{display:block;font-family:'Manrope',sans-serif;font-weight:400;font-size:20px;color:var(--petrolio);margin-bottom:4px}
+  .beneficio span{font-size:15.5px;line-height:1.55}
+  .offerta{border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:24px 22px;margin:8px 0 16px}
+  .offerta .prezzo{font-family:'Manrope',sans-serif;font-size:40px;line-height:1}
+  .offerta .cosa{font-size:15px;line-height:1.5;margin-top:8px;color:#D8E8EA}
+  .offerta--top{background:#fff;color:var(--petrolio);border:none}
+  .offerta--top .etichetta{display:inline-block;font-family:'Montserrat',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;background:var(--petrolio-chiaro);color:#fff;padding:6px 12px;border-radius:20px;margin-bottom:14px}
+  .offerta--top .titolo-off{font-family:'Manrope',sans-serif;font-size:27px;line-height:1.2}
+  .offerta--top .cosa{color:var(--testo)}
+  .sez .pulsante{display:block}
+
+  @media (min-width:900px){
+    .sez{padding:100px 64px}
+    .sez h2{font-size:42px}
+    .sez p{font-size:18px}
+    .foto-sez{margin:34px 0;border-radius:18px;height:520px}
+    .tratti{grid-template-columns:repeat(3,1fr)}
+    .sez .pulsante{display:inline-block}
+  }
+
+
+
+
+
+  /* ---------- SEZIONI, revisione 2 ---------- */
+  .sez p b,.segni li b,.tratto span b{font-weight:700;color:var(--petrolio)}
+  .sez--ottanio p b{color:#fff}
+  .sez h3.sotto{font-family:'Manrope',sans-serif;font-weight:400;font-size:22px;line-height:1.25;color:var(--petrolio);margin:30px 0 12px}
+  .sez p.forte{font-size:25px;line-height:1.3}
+
+  /* risultati: catene di tre blocchetti collegati */
+  .catene{display:grid;gap:30px;margin-top:6px}
+  .catena{position:relative;display:grid;gap:14px}
+  .catena::before{content:"";position:absolute;left:22px;top:24px;bottom:24px;width:2px;background:linear-gradient(var(--petrolio-chiaro),#7FB6BB)}
+  .anello{position:relative;margin-left:44px;border-radius:14px;padding:13px 16px;font-size:15.5px;line-height:1.5}
+  .anello::before{content:"";position:absolute;left:-28px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;border:2px solid var(--petrolio-chiaro)}
+  .anello small{display:block;font-family:'Montserrat',sans-serif;font-weight:600;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;opacity:.8}
+  .anello--ris{background:var(--petrolio);color:#fff}
+  .anello--ris b{font-family:'Manrope',sans-serif;font-weight:400;font-size:21px;line-height:1.2}
+  .anello--ris::before{background:var(--petrolio);border-color:var(--petrolio)}
+  .anello--vedi{background:#EEF5F6;color:var(--testo)}
+  .anello--perche{background:#fff;border:1px solid #7FB6BB;color:var(--testo)}
+  .anello--perche b{font-weight:700;color:var(--petrolio)}
+
+  details.anello{padding:0;cursor:pointer}
+  details.anello summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;
+    font-family:'Montserrat',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--petrolio-chiaro)}
+  details.anello summary::-webkit-details-marker{display:none}
+  details.anello summary::after{content:"+";font-family:'Manrope',sans-serif;font-size:20px;font-weight:400;letter-spacing:0;line-height:1;color:var(--petrolio-chiaro);transition:transform .25s}
+  details.anello[open] summary::after{transform:rotate(45deg)}
+  details.anello .testo-anello{padding:0 16px 13px;font-size:15.5px;line-height:1.5;cursor:auto}
+  details.anello::before{top:21px;margin-top:0}
+
+  /* galleria (da completare) */
+  .galleria{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .gal-foto{aspect-ratio:4/5;border-radius:12px;background:#fff;border:1.5px dashed #7FB6BB;display:flex;align-items:center;justify-content:center}
+  .gal-foto span{font-family:'Montserrat',sans-serif;font-weight:600;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#7FB6BB}
+
+  /* percorso: due fasce d'età */
+  .fasce{display:grid;gap:16px;margin-top:26px}
+  .fascia{border-radius:18px;padding:24px 22px;background:#EEF5F6}
+  .fascia p{font-size:15.5px}
+  .fascia p:last-child{margin-bottom:0}
+  .fascia-eta{font-family:'Montserrat',sans-serif;font-weight:600;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--petrolio-chiaro)}
+  .fascia-tit{font-family:'Manrope',sans-serif;font-size:30px;line-height:1.1;color:var(--petrolio);margin:6px 0 14px}
+  .fascia--scura{background:var(--petrolio);color:#fff}
+  .fascia--scura .fascia-eta{color:#7FB6BB}
+  .fascia--scura .fascia-tit{color:#fff}
+  .fascia--scura p b{color:#fff}
+
+  /* confronto creme / iniezioni / lifting manuale */
+  .confronto{display:grid;gap:12px;margin:22px 0 6px}
+  .conf{background:#fff;border-radius:16px;padding:20px 20px 8px}
+  .conf p{font-size:15.5px}
+  .conf-tit{font-family:'Manrope',sans-serif;font-size:22px;color:var(--petrolio);margin-bottom:10px}
+  .conf--lm{background:var(--petrolio);color:#fff}
+  .conf--lm .conf-tit,.conf--lm p b{color:#fff}
+
+  /* offerta */
+  .sez p.sotto-off{font-family:'Manrope',sans-serif;font-size:24px;line-height:1.2;margin:-6px 0 4px;color:#D8E8EA}
+  .sez p.regalo{font-family:'Reenie Beanie',cursive;font-size:32px;line-height:1.1;color:#7FB6BB;margin-bottom:22px}
+  @media (min-width:900px){
+    .catene{grid-template-columns:1fr 1fr;gap:40px}
+    .fasce{grid-template-columns:1fr 1fr}
+    .galleria{grid-template-columns:repeat(4,1fr)}
+  }
+
+
+
+
+  /* contatti */
+  .contatti{display:grid;gap:12px;margin-bottom:18px}
+  .contatto{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:15px 18px;text-decoration:none;color:var(--testo);font-size:17px;line-height:1.4}
+  .contatto small{display:block;font-family:'Montserrat',sans-serif;font-weight:600;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--petrolio-chiaro);margin-bottom:2px}
+  .contatto-ico{flex:none;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--petrolio);color:#fff}
+  .mappa{border-radius:16px;overflow:hidden;height:260px;background:#e6ecea}
+  .mappa iframe{display:block;width:100%;height:100%;border:0}
+  .link-mappa{display:inline-block;margin-top:12px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--petrolio-chiaro);text-decoration:none}
+  @media (min-width:900px){.contatti{grid-template-columns:1fr 1fr}.mappa{height:380px}}
+
+
+  /* menù di navigazione */
+  html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:12px}
+  .menu{position:fixed;top:16px;right:16px;z-index:60}
+  .menu-btn{width:46px;height:46px;border-radius:50%;border:0;background:var(--petrolio);box-shadow:0 6px 18px rgba(3,71,82,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0}
+  .menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .3s,opacity .3s}
+  .menu.aperto .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu.aperto .menu-btn span:nth-child(2){opacity:0}
+  .menu.aperto .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .menu-voci{position:absolute;top:56px;right:0;min-width:190px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 12px 32px rgba(3,71,82,.22);
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
+  .menu.aperto .menu-voci{opacity:1;visibility:visible;transform:translateY(0)}
+  .menu-voci a{display:block;padding:12px 16px;border-radius:10px;font-family:'Manrope',sans-serif;font-size:19px;color:var(--petrolio);text-decoration:none}
+  .menu-voci a:hover,.menu-voci a:focus{background:#EEF5F6}
+  @media (min-width:900px){.menu{top:28px;right:32px}}
+
+
+  /* revisione 6: frecce a mano, scheda in rilievo, Manrope ovunque, titoli in grassetto */
+  .frecce{list-style:none;margin:4px 0 18px;display:grid;gap:10px}
+  .frecce li{position:relative;padding:4px 0 0 46px;font-size:17px;line-height:1.4;min-height:30px}
+  .frecce li::before{content:"";position:absolute;left:0;top:-4px;width:36px;height:26px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2028%22%20fill%3D%22none%22%20stroke%3D%22%231F7A85%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%204c1.5%207.5%206%2013.8%2014.2%2016.6%204.6%201.6%209.4%201.5%2014.6.4%22/%3E%3Cpath%20d%3D%22M26.4%2015.6c2.3%201.9%204.4%203.6%206.6%205.6-2.6%201.1-5.1%202.4-7.4%204%22/%3E%3C/svg%3E") no-repeat center/contain}
+  .frecce li:nth-child(2)::before{transform:rotate(-6deg) scaleY(.92)}
+  .sez p.forte--scheda{background:#fff;border-radius:18px;padding:22px 22px;margin-top:26px;box-shadow:0 14px 32px rgba(3,71,82,.16),0 2px 6px rgba(3,71,82,.08)}
+  .sez h2,.titolo .riga1,.titolo .riga2,.sez h3.sotto,.conf-tit,.fascia-tit,.offerta--top .titolo-off,.anello--ris b,.tratto b,.menu-voci a{font-weight:700}
+  .sez h2{letter-spacing:-.01em}
+  .sez p.forte{font-weight:600}
+
+
+  /* revisione 7: icone delle schede, fasce d'età più visibili, sezione prima seduta */
+  .conf-tit{display:flex;align-items:center;gap:10px}
+  .conf-tit svg{flex:none;width:28px;height:28px;fill:none;stroke:var(--petrolio-chiaro);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .conf--lm .conf-tit svg{stroke:#7FB6BB}
+  .fascia-eta{display:inline-block;font-size:15px;letter-spacing:2.5px;padding:7px 14px;border-radius:20px;background:#fff;color:var(--petrolio);box-shadow:0 2px 8px rgba(3,71,82,.10)}
+  .fascia--scura .fascia-eta{background:#7FB6BB;color:var(--petrolio)}
+  .fascia-tit{margin-top:12px}
+  .prima-note{display:grid;gap:10px;margin:6px 0 24px}
+  .prima-nota{display:flex;gap:14px;align-items:flex-start;background:#EEF5F6;border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.55}
+  .prima-nota svg{flex:none;width:26px;height:26px;margin-top:1px;fill:none;stroke:var(--petrolio-chiaro);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .sez--chiara .pulsante{background:var(--petrolio);color:#fff}
+
+
+  /* revisione 8: confronto palestra / viso */
+  .palestra{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px}
+  .pal-col{display:grid;grid-template-rows:auto 1fr 1fr;gap:8px;min-width:0}
+  .pal-tit{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-weight:700;font-size:14px;line-height:1.2;color:var(--petrolio);padding:0 2px 4px}
+  .pal-tit svg{width:30px;height:30px;fill:none;stroke:var(--petrolio-chiaro);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .pal-box{background:#EEF5F6;border-radius:14px;padding:12px 12px;font-size:13.5px;line-height:1.45;color:var(--testo)}
+  .pal-box b{color:var(--petrolio)}
+  .pal-col--viso .pal-box{background:var(--petrolio);color:#fff}
+  .pal-col--viso .pal-box b{color:#fff}
+  @media (min-width:900px){.palestra{gap:18px}.pal-tit{flex-direction:row;align-items:center;font-size:17px}.pal-box{font-size:16px;padding:16px 18px}}
+
+
+  /* revisione 9: icone dei riquadri del metodo */
+  .tratto b{display:flex;align-items:center;gap:10px}
+  .tratto b svg{flex:none;width:28px;height:28px;fill:none;stroke:var(--petrolio-chiaro);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+
+  /* revisione 10: spazi attorno a palestra/viso, etichette età, "Leggi tutto" */
+  .palestra{margin:40px 0 42px}
+  .fascia-eta{font-size:14.25px}
+  details.leggi{margin-top:-4px}
+  details.leggi summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;font-size:14px;color:var(--petrolio-chiaro);text-decoration:underline;text-underline-offset:3px}
+  details.leggi summary::-webkit-details-marker{display:none}
+  details.leggi summary .chiudi{display:none}
+  details.leggi[open] summary .apri{display:none}
+  details.leggi[open] summary .chiudi{display:inline}
+  details.leggi[open] summary{margin-bottom:12px}
+  .fascia--scura details.leggi summary{color:#7FB6BB}
+
+
+  /* revisione 11: pulsante indicazioni */
+  .pulsante--mappa{display:flex !important;align-items:center;justify-content:center;gap:10px;margin-top:16px;background:var(--petrolio) !important;color:#fff !important;text-transform:none !important;letter-spacing:.2px !important;font-family:'Manrope',sans-serif !important;font-weight:700 !important;font-size:15.5px !important;box-shadow:0 8px 20px rgba(3,71,82,.25)}
+  .pulsante--mappa svg{flex:none;width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- COMPUTER ---------- */
+  @media (min-width:900px){
+    .hero{min-height:100vh}
+    .hero-logo{justify-content:flex-start;padding:36px 64px 0}
+    .hero-logo img{width:150px}
+    .hero-corpo{flex:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1240px;width:100%;margin:0 auto;padding:0 64px}
+    .hero-foto{position:absolute;top:0;bottom:0;left:auto;right:0;width:52%;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+    .hero-foto img{object-fit:cover;object-position:50% 18%}
+    .hero-foto::after{display:none}
+    .hero-testo{grid-column:1;margin:0;padding:0 24px 40px 0;color:var(--petrolio);position:relative;z-index:2}
+    .titolo .riga1{font-size:40px}
+    .titolo .riga2{font-size:60px;margin-top:10px}
+    .titolo .riga3{font-size:80px;color:var(--petrolio-chiaro);margin-top:8px}
+    .sottotitolo{font-size:18px;color:var(--testo);margin-top:28px;max-width:30em}
+    .durata{font-size:18px;color:var(--petrolio)}
+    .pulsante{display:inline-block;margin-top:34px;padding:17px 38px;background:var(--petrolio);color:#fff}
+  }
+
+  /* piè di pagina con privacy e cookie */
+  .piede{background:var(--petrolio);color:#D8E8EA;padding:30px 28px 34px;text-align:center;font-size:13.5px;line-height:1.7}
+  .piede a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .piede .sep{opacity:.5;margin:0 8px}
+  mark.dc{background:#FFE9A8;color:#5a4300;padding:1px 6px;border-radius:5px;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- MENÙ DI NAVIGAZIONE -->
+<nav class="menu" aria-label="Menù">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-voci" aria-label="Apri il menù"><span></span><span></span><span></span></button>
+  <div class="menu-voci" id="menu-voci">
+    <a href="#cose">Cos'è</a>
+    <a href="#a-chi">A chi è rivolto</a>
+    <a href="#promo">Promo</a>
+    <a href="#contatti">Contatti</a>
+  </div>
+</nav>
+<script>
+  (function(){
+    var nav=document.querySelector('.menu'),btn=nav.querySelector('.menu-btn');
+    function chiudi(){nav.classList.remove('aperto');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Apri il menù')}
+    btn.addEventListener('click',function(e){e.stopPropagation();var a=nav.classList.toggle('aperto');btn.setAttribute('aria-expanded',a);btn.setAttribute('aria-label',a?'Chiudi il menù':'Apri il menù')});
+    nav.querySelectorAll('.menu-voci a').forEach(function(l){l.addEventListener('click',function(e){var t=document.querySelector(l.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});try{history.replaceState(null,'',l.getAttribute('href'))}catch(_){}}chiudi()})});
+    document.addEventListener('click',function(e){if(!nav.contains(e.target))chiudi()});
+  })();
+</script>
+
+<header class="hero">
+  <div class="hero-logo"><img src="img/logo-petrolio-therapist.png" alt="Paola Morosini · Face therapist · Lifting manuale · Longevity plan"></div>
+  <div class="hero-corpo">
+    <div class="hero-foto"><img src="img/paola-ritratto.jpg" alt="Paola Morosini nel suo studio"></div>
+    <div class="hero-testo">
+      <h1 class="titolo">
+        <span class="riga1">Il tuo viso</span>
+        <span class="riga2">giovane e sano</span>
+        <span class="riga3">in modo naturale</span>
+      </h1>
+      <p class="sottotitolo">Tecniche manuali per ridare luce alla pelle, sostenere i tratti del viso, attenuare rughe di espressione.</p>
+      <p class="durata">1 ora e mezza dedicata interamente a te.</p>
+      <a class="pulsante" href="https://wa.me/393468464345?text=Ciao%20Paola%2C%20vorrei%20prenotare%20la%20prima%20seduta%20o%20avere%20informazioni%20sul%20lifting%20manuale%20del%20viso." target="_blank" rel="noopener">Contattami su WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<!-- 2 · TI RICONOSCI? -->
+<section class="sez sez--chiara">
+  <div class="sez-int">
+    <div class="occhiello">Ti riconosci?</div>
+    <h2>Guardandoti allo specchio vedi almeno una di queste cose?</h2>
+    <ul class="segni">
+      <li>Le <b>rughe</b> intorno agli occhi e sulla fronte si notano di più.</li>
+      <li>Gli <b>zigomi si svuotano</b> e gli angoli della bocca scendono.</li>
+      <li>Il <b>contorno del viso</b> è meno definito.</li>
+      <li><b>Palpebre e sguardo</b> sono appesantiti dai liquidi che ristagnano.</li>
+    </ul>
+    <p>Siamo abituati a pensare che le uniche soluzioni siano:</p>
+    <ul class="frecce">
+      <li><b>Iniezioni</b></li>
+      <li><b>Interventi chirurgici invasivi e dolorosi</b></li>
+    </ul>
+    <p>Queste pratiche, però, rischiano di alterare i tratti del nostro viso o avere conseguenze impreviste e indesiderate.</p>
+    <p class="forte forte--scheda">C'è un'altra strada, che parte da ciò che sta sotto la pelle: i muscoli.</p>
+  </div>
+</section>
+
+<!-- 3 · COS'È IL LIFTING MANUALE -->
+<section id="cose" class="sez sez--muro">
+  <div class="sez-int">
+    <div class="occhiello">Il metodo</div>
+    <h2>Cos'è il lifting manuale</h2>
+    <p><b>Il viso è composto da oltre 40 muscoli</b> di piccole dimensioni: ti permettono di mangiare e di mostrare le tue emozioni, ma hanno anche il compito di sostenere la pelle e, di conseguenza, i tuoi tratti.</p>
+    <p>Anche questi muscoli fanno parte del sistema del nostro corpo anche se spesso tendiamo a non considerarli tali!<br>Infatti, come per il resto dei muscoli succede che:</p>
+    <ul class="segni">
+      <li><b>Perdano tono e volume se non vengono stimolati</b></li>
+      <li><b>Subiscano gli effetti negativi di tensioni accumulate in altri punti del corpo</b></li>
+    </ul>
+    <p>È allora che cominci a vedere effetti come: zigomi che si svuotano, rughe pronunciate sulla fronte, angoli della bocca che scendono, occhi che diventano più gonfi e palpebre che si fanno più pesanti.</p>
+    <p class="forte">Il lifting manuale lavora proprio qui.</p>
+    <p>Durante la seduta si sciolgono le tensioni che possono essersi accumulate in spalle, scapole, collo o diaframma, poi si passa al viso, muscolo per muscolo. Le tecniche manuali riattivano la circolazione, drenano i liquidi in eccesso e risvegliano i tessuti.</p>
+    <div class="foto-sez"><img style="object-position:50% 28%" src="img/muscoli-viso.jpg" alt="Illustrazione dei muscoli del viso e del collo" loading="lazy"></div>
+    <div class="tratti">
+      <div class="tratto"><b><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7.5 8.2c3.4 2.9 7.6 7.8 10.4 11.3 1.7 2.1 3.6 4.1 6.4 5.6"/><path d="M24.6 7.4c-3.2 2.6-6.6 6.1-9.8 10.1-2.4 3-4.6 5.4-7.4 7.4"/></svg><span>Non è un massaggio estetico</span></b><span>È come una fisioterapia per il tuo viso. Lavora sulla stimolazione dei tessuti e sul drenaggio dei liquidi.</span></div>
+      <div class="tratto"><b><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 26c4-4.5 8-9.6 13.5-15"/><path d="M13.6 19.4c-3.8.6-6.6-.9-7.6-4.6 3.8-.8 6.7.6 7.6 4.6z"/><path d="M17.6 14.6c-.6-4 1-6.9 4.8-8 .9 3.9-.6 6.9-4.8 8z"/><path d="M21.5 11c2.5-1.6 5-1.7 6.6.1-2.1 1.7-4.6 1.7-6.6-.1z"/></svg><span>Naturale</span></b><span>L'obiettivo è farti mantenere o ritrovare la bellezza sana e naturale del tuo viso, senza iniettare sostanze chimiche o lesionare i tessuti.</span></div>
+      <div class="tratto"><b><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="10.5"/><path d="M16 11v6.2l4.2 2.6"/><path d="M13 3.5h6M16 3.5v3"/></svg><span>1 ora e 30 minuti</span></b><span>È la durata di ogni seduta, con l'obiettivo di sciogliere blocchi che creano l'inestetismo. Scapole, spalle, collo e diaframma raccolgono tensioni che si ripercuotono sui tratti del viso.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · COSA OTTIENI -->
+<section id="risultati" class="sez sez--chiara">
+  <div class="sez-int">
+    <div class="occhiello">I risultati</div>
+    <h2>Cosa ottieni</h2>
+    <div class="catene">
+      <div class="catena">
+        <div class="anello anello--ris"><small>Risultato</small><b>Pelle più luminosa</b></div>
+        <details class="anello anello--vedi"><summary>Cosa vedi</summary><div class="testo-anello">Dalla prima seduta il viso risulta disteso e il tono della pelle si accende.</div></details>
+        <details class="anello anello--perche"><summary>Perché</summary><div class="testo-anello"><b>Stimolazione della circolazione sanguigna</b>: arriva più sangue ossigenato ai tessuti.</div></details>
+      </div>
+      <div class="catena">
+        <div class="anello anello--ris"><small>Risultato</small><b>Sguardo più leggero</b></div>
+        <details class="anello anello--vedi"><summary>Cosa vedi</summary><div class="testo-anello">Palpebre e contorno occhi meno gonfi, sguardo più aperto.</div></details>
+        <details class="anello anello--perche"><summary>Perché</summary><div class="testo-anello"><b>Drenaggio dei liquidi</b>: i liquidi in eccesso vengono accompagnati verso le vie di deflusso.</div></details>
+      </div>
+      <div class="catena">
+        <div class="anello anello--ris"><small>Risultato</small><b>Lineamenti più definiti</b></div>
+        <details class="anello anello--vedi"><summary>Cosa vedi</summary><div class="testo-anello">Seduta dopo seduta zigomi, contorno e angoli della bocca ritrovano sostegno.</div></details>
+        <details class="anello anello--perche"><summary>Perché</summary><div class="testo-anello"><b>Riattivazione muscolare</b>: un muscolo tonico sostiene meglio la pelle che poggia su di lui.</div></details>
+      </div>
+      <div class="catena">
+        <div class="anello anello--ris"><small>Risultato</small><b>Espressione più distesa</b></div>
+        <details class="anello anello--vedi"><summary>Cosa vedi</summary><div class="testo-anello">Fronte e mandibola si rilassano, i segni d'espressione si attenuano.</div></details>
+        <details class="anello anello--perche"><summary>Perché</summary><div class="testo-anello"><b>Rilascio delle tensioni</b> di collo, spalle e diaframma che si scaricano sul viso.</div></details>
+      </div>
+    </div>
+    <div class="foto-sez" style="height:460px"><img style="object-position:50% 62%" src="img/paola-trattamento.jpg" alt="Paola Morosini durante il lifting manuale del viso" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- 6 · PERCHÉ UN PERCORSO -->
+<section id="a-chi" class="sez sez--chiara">
+  <div class="sez-int">
+    <div class="occhiello">A chi è rivolto</div>
+    <h2>Perché non una sola seduta, ma un percorso</h2>
+    <p>Una seduta dà un <b>effetto immediato</b>: il viso è più disteso e la pelle più luminosa. Ma il tono di un muscolo non si recupera in un giorno.</p>
+    <div class="palestra">
+      <div class="pal-col">
+        <div class="pal-tit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 11v10M6 13v6M23 11v10M26 13v6M9 16h14"/></svg>Come in palestra</div>
+        <div class="pal-box">Con allenamenti costanti il corpo si <b>tonifica e rassoda</b>.</div>
+        <div class="pal-box">Con la costanza resti <b>sano e forte</b> nel tempo.</div>
+      </div>
+      <div class="pal-col pal-col--viso">
+        <div class="pal-tit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5c-5 0-8.5 4-8.5 9.5 0 6.5 4 13.5 8.5 13.5s8.5-7 8.5-13.5c0-5.5-3.5-9.5-8.5-9.5z"/><path d="M12.5 14h.01M19.5 14h.01M13 20.5c1.8 1.4 4.2 1.4 6 0"/></svg>Così sul tuo viso</div>
+        <div class="pal-box">Con più sedute i muscoli del viso ritrovano <b>tono ed elasticità</b>.</div>
+        <div class="pal-box">Con il mantenimento il viso resta <b>bello e sano</b> in modo naturale.</div>
+      </div>
+    </div>
+    <p>Un muscolo cambia quando riceve uno <b>stimolo ripetuto nel tempo</b>: seduta dopo seduta si riattiva, si rinforza e mantiene la nuova posizione. Allo stesso modo le tensioni di collo e spalle, sciolte una volta, tendono a tornare se non si lavora con costanza. Per questo <b>il risultato si costruisce</b>, e dura di più.</p>
+    <div class="fasce">
+      <div class="fascia">
+        <div class="fascia-eta">Over 27</div>
+        <div class="fascia-tit">Mantenere</div>
+        <p>Se oggi questi segni non li vedi ancora, <b>è il momento giusto per prevenirli</b>.</p>
+        <details class="leggi"><summary><span class="apri">Leggi tutto</span><span class="chiudi">Chiudi</span></summary><p>A questa età il lavoro è di <b>allenamento</b>: si tengono attivi i muscoli prima che perdano tono, si scioglie la tensione che la postura accumula ogni giorno e si mantiene viva la circolazione. Un muscolo allenato con costanza <b>sostiene i tratti più a lungo</b>. È un lavoro di <b>mantenimento</b> del tuo viso giovane e sano, come è oggi anche nei prossimi anni.</p></details>
+      </div>
+      <div class="fascia fascia--scura">
+        <div class="fascia-eta">Over 45</div>
+        <div class="fascia-tit">Ringiovanire</div>
+        <p>A questa età il lavoro si concentra su ciò che desideri migliorare: le <b>rughe intorno agli occhi</b>, le rughe d'espressione della <b>fronte</b>, le <b>guance</b> che hanno perso sostegno, i <b>solchi nasolabiali</b>.</p>
+        <details class="leggi"><summary><span class="apri">Leggi tutto</span><span class="chiudi">Chiudi</span></summary><p>Il percorso lavora per <b>ridurli in modo visibile</b>: riattiva i muscoli che hanno ceduto, tonifica i tessuti spenti, scioglie le contrazioni che fissano le rughe d'espressione, drena i liquidi che appesantiscono lo sguardo e il profilo del viso.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6b · IL VALORE: CREME, INIEZIONI, LIFTING MANUALE -->
+<section class="sez sez--muro">
+  <div class="sez-int">
+    <div class="occhiello">Il valore</div>
+    <h2>Quanto costa davvero un viso tonico e giovane?</h2>
+    <p>Chi cerca risultati importanti su <b>tono, elasticità e rughe</b> di solito ha davanti solo due strade. <b>Da oggi puoi scoprirne una nuova.</b></p>
+    <div class="confronto">
+      <div class="conf">
+        <div class="conf-tit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 3.5h10l-1 4.5h-8z"/><path d="M12 8h8c1.6 0 2.8 1.3 2.8 2.9L22 27a2 2 0 0 1-2 1.8h-8A2 2 0 0 1 10 27l-.8-16.1C9.2 9.3 10.4 8 12 8z"/><path d="M12.6 15.5c2.2-1.3 4.6-1.3 6.8 0"/></svg><span>La skin care</span></div>
+        <p>Sieri, creme e trattamenti cosmetici lavorano sull'<b>epidermide</b>, lo strato più esterno della pelle. Possono idratarla e renderla più morbida, ma <b>non arrivano ai muscoli</b> che stanno sotto e che sostengono i tratti del viso.</p>
+        <p>Per questo l'effetto resta in superficie: <b>tono e sostegno non cambiano</b>, e si continua a cercare il prodotto giusto, un acquisto dopo l'altro.</p>
+      </div>
+      <div class="conf">
+        <div class="conf-tit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21.5 4.5l6 6"/><path d="M24.5 7.5l-3 3"/><path d="M19.5 9.5l3 3L12 23l-3-3z"/><path d="M16.5 12.5l1.5 1.5M14 15l1.5 1.5"/><path d="M10.5 21.5L4.5 27.5"/></svg><span>Le iniezioni</span></div>
+        <p>Arrivano in profondità, ma il loro effetto è <b>temporaneo</b>: per mantenerlo vanno ripetute <b>ogni sei mesi circa</b>. Che sia una spesa abituale o un investimento importante, è un impegno che non finisce: il tuo viso dipende dalla prossima iniezione.</p>
+        <p>E c'è quello che resta nel corpo. Sono <b>sostanze chimiche</b> che si depositano nei muscoli, nella pelle e nei tessuti. Anno dopo anno possono portare a <b>conseguenze non previste</b> e modificare, poco alla volta, la <b>fisionomia</b>.</p>
+      </div>
+      <div class="conf conf--lm">
+        <div class="conf-tit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10.5 16V7.2a1.7 1.7 0 0 1 3.4 0V15"/><path d="M13.9 14V5.4a1.7 1.7 0 0 1 3.4 0V14"/><path d="M17.3 14V6.6a1.7 1.7 0 0 1 3.4 0V15"/><path d="M20.7 15.2v-5a1.7 1.7 0 0 1 3.4 0v8.6c0 5.4-3.6 9.2-8.6 9.2-3.4 0-5.6-1.6-7.4-4.4l-3-4.8a1.8 1.8 0 0 1 3-2l2.4 3.2"/></svg><span>Il lifting manuale</span></div>
+        <p>Lavora <b>in profondità</b>, direttamente sui muscoli e sulle fasce che sostengono il viso, senza aghi e senza sostanze chimiche.</p>
+        <p>Le mani riattivano la circolazione, sciolgono le tensioni e restituiscono tono ai muscoli: è il viso stesso a ritrovare sostegno, <b>dall'interno</b>. Per questo il cambiamento è <b>graduale e naturale</b>: seduta dopo seduta i tratti si ridefiniscono, ma restano i tuoi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6c · LA PRIMA SEDUTA -->
+<section class="sez sez--chiara">
+  <div class="sez-int">
+    <div class="occhiello">Il primo passo</div>
+    <h2>Prenota la tua prima seduta</h2>
+    <div class="prima-note">
+      <div class="prima-nota"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="5" width="18" height="23" rx="2.5"/><path d="M12 5V3.5h8V5"/><path d="M11.5 13h9M11.5 18h9M11.5 23h5"/></svg><span>La prima seduta inizia con un'<b>anamnesi</b>: valutiamo insieme la situazione del tuo viso e le tensioni del tuo corpo, così il lavoro parte da ciò di cui hai davvero bisogno.</span></div>
+      <div class="prima-nota"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="4"/><circle cx="22" cy="10" r="4"/><path d="M4 26c0-4.4 3.1-7.5 7-7.5s7 3.1 7 7.5"/><path d="M16.5 20.2c1.3-1 3.1-1.7 5.5-1.7 3.9 0 7 3.1 7 7.5"/></svg><span>Il lifting manuale è pensato <b>per donne e uomini</b>.</span></div>
+    </div>
+    <p>Scrivimi su WhatsApp e fissiamo insieme il giorno della tua prima seduta.</p>
+    <a class="pulsante" href="https://wa.me/393468464345?text=Ciao%20Paola%2C%20vorrei%20prenotare%20la%20prima%20seduta%20o%20avere%20informazioni%20sul%20lifting%20manuale%20del%20viso." target="_blank" rel="noopener">Prenota la prima seduta</a>
+  </div>
+</section>
+
+<!-- 7 · OFFERTA DI APERTURA -->
+<section id="promo" class="sez sez--ottanio">
+  <div class="sez-int">
+    <div class="occhiello">Offerta a tempo limitato</div>
+    <h2>Offerta speciale pacchetto apertura</h2>
+    <p class="sotto-off">Inizia il tuo percorso</p>
+    <p class="regalo">con un piccolo regalo da parte mia</p>
+    <div class="offerta offerta--top">
+      <div class="etichetta">Per i primi 5 acquisti</div>
+      <div class="titolo-off">Pacchetto:<br>3 sedute + 1 omaggio</div>
+    </div>
+    <p>Scrivimi su WhatsApp per prenotare il tuo posto o per chiedere informazioni.</p>
+    <a class="pulsante" href="https://wa.me/393468464345?text=Ciao%20Paola%2C%20vorrei%20prenotare%20la%20prima%20seduta%20o%20avere%20informazioni%20sul%20lifting%20manuale%20del%20viso." target="_blank" rel="noopener">Contattami su WhatsApp</a>
+  </div>
+</section>
+
+<!-- 8 · CONTATTI -->
+<section id="contatti" class="sez sez--muro sez--contatti">
+  <div class="sez-int">
+    <div class="occhiello">Contatti</div>
+    <h2>Il mio studio</h2>
+    <div class="contatti">
+      <a class="contatto" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x4783cdd550f7dba3:0x2e776ca9048067cf" target="_blank" rel="noopener">
+        <span class="contatto-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        <span><small>Indirizzo</small>Via Luigi Ercoli, 3<br>25040 Bienno</span>
+      </a>
+      <a class="contatto" href="tel:+393468464345">
+        <span class="contatto-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+        <span><small>Telefono e WhatsApp</small>346 846 4345</span>
+      </a>
+    </div>
+    <div class="mappa" data-src="https://www.google.com/maps?q=Via+Luigi+Ercoli+3,+25040+Bienno&amp;z=16&amp;output=embed" data-titolo="Mappa: Via Luigi Ercoli 3, Bienno">
+      <div class="mappa-blocco"><p>La mappa è fornita da Google, che usa i suoi cookie.</p><button type="button" class="mappa-mostra">Mostra la mappa</button></div>
+    </div>
+    <a class="pulsante pulsante--mappa" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via%20Luigi%20Ercoli%203%2C%2025040%20Bienno" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Dammi le indicazioni con Google Maps</a>
+  </div>
+</section>
+
+<footer class="piede">
+  Paola Morosini<span class="sep">·</span>Via Luigi Ercoli 3, Bienno<br>
+  <a href="privacy.html">Privacy e cookie</a><span class="sep">·</span><a class="ck-apri" href="#">Preferenze cookie</a>
+</footer>
+
+<script src="cookie.js"></script>
+</body>
+</html>
