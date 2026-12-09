@@ -18,6 +18,9 @@ var PIXEL_ID = '';
     + 'border-radius:18px;padding:18px 20px 18px;box-shadow:0 18px 44px rgba(3,71,82,.28),0 2px 8px rgba(3,71,82,.10);'
     + 'font-family:Manrope,sans-serif;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s}'
     + '.ck.vis{opacity:1;transform:none}'
+    + '.ck-top{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;margin:0 0 14px}'
+    + '.ck-cane{width:96px;height:auto;display:block;transform:rotate(-6deg);filter:drop-shadow(0 4px 8px rgba(3,71,82,.18))}'
+    + '.ck-top .ck-tit{margin:0 0 6px}.ck-top .ck-txt{margin:0}'
     + '.ck-tit{font-family:Montserrat,sans-serif;font-weight:600;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#1F7A85;margin:0 0 8px}'
     + '.ck-txt{font-size:14px;line-height:1.5;margin:0 0 14px}'
     + '.ck-txt a{color:#034752;font-weight:700;text-underline-offset:3px}'
@@ -105,10 +108,9 @@ var PIXEL_ID = '';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', 'Preferenze cookie');
     banner.innerHTML =
-      '<p class="ck-tit">Cookie</p>' +
-      '<p class="ck-txt">Oltre ai cookie tecnici, se accetti uso quelli di Meta, per misurare visite e campagne, ' +
-      'e quelli di Google, per mostrarti la mappa. Puoi cambiare scelta da «Preferenze cookie» in fondo alla pagina. ' +
-      '<a href="privacy.html">Informativa privacy e cookie</a></p>' +
+      '<div class="ck-top"><img class="ck-cane" src="img/cane-sticker.png" alt="">' +
+      '<div><p class="ck-tit">Cookie?</p>' +
+      '<p class="ck-txt">Utilizziamo le tue informazioni per tracciamenti Meta e Google. <a href="privacy.html">Privacy</a></p></div></div>' +
       '<div class="ck-btn"><button type="button" class="ck-no">Rifiuta</button><button type="button" class="ck-si">Accetta</button></div>';
     document.body.appendChild(banner);
     banner.querySelector('.ck-si').addEventListener('click', function () { scegli('si'); });
