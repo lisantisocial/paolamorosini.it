@@ -277,6 +277,14 @@
   .piede .social a:hover{background:rgba(255,255,255,.14)}
   .piede .social svg{width:20px;height:20px}
   mark.dc{background:#FFE9A8;color:#5a4300;padding:1px 6px;border-radius:5px;font-weight:700}
+  /* striscia prezzo seduta singola */
+  .striscia-prezzo{background:var(--muro);border-top:1px solid rgba(3,71,82,.12);border-bottom:1px solid rgba(3,71,82,.12);padding:30px 28px;text-align:left}
+  .striscia-prezzo .sp-int{max-width:620px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 22px}
+  .striscia-prezzo .cifra{font-family:'Manrope',sans-serif;font-weight:700;font-size:40px;line-height:1;color:var(--petrolio);padding-right:22px;border-right:1px solid rgba(3,71,82,.25);align-self:stretch;display:flex;align-items:center;white-space:nowrap}
+  .striscia-prezzo .voce{font-family:'Montserrat',sans-serif;font-weight:600;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--petrolio);margin-bottom:8px}
+  .striscia-prezzo .dett{font-size:14.5px;line-height:1.5;color:var(--testo);margin:0}
+  .striscia-prezzo .dett + .dett{margin-top:4px}
+  @media (min-width:900px){.striscia-prezzo .cifra{font-size:48px;padding-right:32px}.striscia-prezzo .sp-int{gap:0 32px}.striscia-prezzo .dett{font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -463,10 +471,22 @@
     <div class="prima-note">
       <div class="prima-nota"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="5" width="18" height="23" rx="2.5"/><path d="M12 5V3.5h8V5"/><path d="M11.5 13h9M11.5 18h9M11.5 23h5"/></svg><span>La prima seduta inizia con un'<b>anamnesi</b>: valutiamo insieme la situazione del tuo viso e le tensioni del tuo corpo, così il lavoro parte da ciò di cui hai davvero bisogno.</span></div>
       <div class="prima-nota"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="4"/><circle cx="22" cy="10" r="4"/><path d="M4 26c0-4.4 3.1-7.5 7-7.5s7 3.1 7 7.5"/><path d="M16.5 20.2c1.3-1 3.1-1.7 5.5-1.7 3.9 0 7 3.1 7 7.5"/></svg><span>Il lifting manuale è pensato <b>per donne e uomini</b>.</span></div>
-      <div class="prima-nota"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M20.5 10.8a6.5 6.5 0 1 0 0 10.4"/><path d="M8.5 14h9M8.5 18h9"/></svg><span>Una seduta singola costa <b>80 €</b> e dura 1 ora e 30 minuti.</span></div>
     </div>
     <p>Scrivimi su WhatsApp e fissiamo insieme il giorno della tua prima seduta.</p>
     <a class="pulsante" href="https://wa.me/393468464345?text=Ciao%20Paola%2C%20vorrei%20prenotare%20la%20prima%20seduta%20o%20avere%20informazioni%20sul%20lifting%20manuale%20del%20viso." target="_blank" rel="noopener">Prenota la prima seduta</a>
+  </div>
+</section>
+
+<!-- 6d · PREZZO SEDUTA SINGOLA -->
+<section class="striscia-prezzo">
+  <div class="sp-int">
+    <div class="cifra">80 €</div>
+    <div>
+      <div class="voce">Seduta singola</div>
+      <p class="dett">Durante la prima seduta ci sarà l'anamnesi.</p>
+      <p class="dett">Le sedute durano sempre 1 ora e 30 minuti.</p>
+      <p class="dett">Ogni seduta è studiata sulla persona e sulle problematiche da trattare.</p>
+    </div>
   </div>
 </section>
 
