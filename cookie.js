@@ -1,5 +1,5 @@
 /* =========================================================================
-   Banner dei cookie, Pixel di Meta e mappa di Google
+   Banner dei cookie, Pixel di Meta, Google Analytics e mappa di Google
    Sito di Paola Morosini · lifting manuale del viso
    -------------------------------------------------------------------------
    PIXEL DI META: quando c'è l'ID, incollarlo tra le virgolette qui sotto,
@@ -7,6 +7,15 @@
    Finché resta vuoto, il Pixel non parte.
    ========================================================================= */
 var PIXEL_ID = '';
+
+/* GOOGLE ANALYTICS 4 (proprietà del contenitore GTM-TNSS7V9Q).
+   Parte solo con il consenso. Eventi inviati:
+   - sezione_vista   {sezione}            quando una sezione arriva a metà schermo (una volta per visita)
+   - clic_whatsapp   {posizione, testo}   ogni pulsante WhatsApp
+   - clic_telefono   {posizione}          il numero di telefono
+   - clic_mappa, clic_social, clic_menu, apri_dettaglio
+   La "posizione" è il nome della sezione (attributo data-sezione nell'HTML). */
+var GA_ID = 'G-6WJXTHRCSH';
 
 (function () {
   var CHIAVE = 'pm-consenso';      // dove si salva la scelta, nel browser del visitatore
@@ -63,17 +72,78 @@ var PIXEL_ID = '';
     fbq('track', 'PageView');
   }
 
-  // Ogni clic su WhatsApp o sul telefono diventa l'evento "Contact" del Pixel
+  /* ---------- Google Analytics (solo con consenso) ---------- */
+  function caricaGA() {
+    if (!GA_ID || window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    var t = document.createElement('script');
+    t.async = true;
+    t.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(t);
+    osservaSezioni();
+  }
+  function evento(nome, dati) {
+    if (window.gtag) gtag('event', nome, dati || {});
+  }
+  function sezioneDi(el) {
+    var s = el.closest && el.closest('[data-sezione]');
+    return s ? s.getAttribute('data-sezione') : 'Altro';
+  }
+
+  // Sezioni viste: si contano quando arrivano a metà schermo, una volta per visita
+  var osservatore;
+  function osservaSezioni() {
+    if (osservatore || !('IntersectionObserver' in window)) return;
+    var viste = {};
+    osservatore = new IntersectionObserver(function (voci) {
+      voci.forEach(function (v) {
+        if (!v.isIntersecting) return;
+        var nome = v.target.getAttribute('data-sezione');
+        if (viste[nome]) return;
+        viste[nome] = true;
+        evento('sezione_vista', { sezione: nome });
+        osservatore.unobserve(v.target);
+      });
+    }, { rootMargin: '0px 0px -50% 0px', threshold: 0 });
+    document.querySelectorAll('header[data-sezione], section[data-sezione], footer[data-sezione]').forEach(function (el) {
+      osservatore.observe(el);
+    });
+  }
+
+  // Clic: WhatsApp e telefono vanno anche al Pixel come evento "Contact"
   document.addEventListener('click', function (e) {
+    var sum = e.target.closest && e.target.closest('summary');
+    if (sum) { evento('apri_dettaglio', { testo: sum.textContent.trim().slice(0, 60), posizione: sezioneDi(sum) }); return; }
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || !window.fbq) return;
+    if (!a) return;
     var h = a.getAttribute('href');
-    if (h.indexOf('wa.me') > -1) fbq('track', 'Contact', { content_name: 'WhatsApp' });
-    else if (h.indexOf('tel:') === 0) fbq('track', 'Contact', { content_name: 'Telefono' });
+    var pos = sezioneDi(a);
+    var testo = (a.textContent || a.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (h.indexOf('wa.me') > -1) {
+      evento('clic_whatsapp', { posizione: pos, testo: testo });
+      if (window.fbq) fbq('track', 'Contact', { content_name: 'WhatsApp' });
+    } else if (h.indexOf('tel:') === 0) {
+      evento('clic_telefono', { posizione: pos });
+      if (window.fbq) fbq('track', 'Contact', { content_name: 'Telefono' });
+    } else if (h.indexOf('google.com/maps') > -1) {
+      evento('clic_mappa', { posizione: pos, testo: testo });
+    } else if (h.indexOf('instagram.com') > -1 || h.indexOf('facebook.com') > -1) {
+      evento('clic_social', { social: h.indexOf('instagram') > -1 ? 'Instagram' : 'Facebook', posizione: pos });
+    } else if (h.charAt(0) === '#' && a.closest('.menu-voci')) {
+      evento('clic_menu', { voce: testo });
+    }
   });
 
   function cancellaCookieMeta() {
-    ['_fbp', '_fbc'].forEach(function (n) {
+    var nomi = ['_fbp', '_fbc'];
+    document.cookie.split(';').forEach(function (k) {
+      var n = k.split('=')[0].trim();
+      if (n === '_ga' || n.indexOf('_ga_') === 0) nomi.push(n);
+    });
+    nomi.forEach(function (n) {
       var dom = location.hostname.split('.').slice(-2).join('.');
       document.cookie = n + '=; Max-Age=0; path=/';
       document.cookie = n + '=; Max-Age=0; path=/; domain=.' + dom;
@@ -123,7 +193,7 @@ var PIXEL_ID = '';
     var prima = leggi();
     salva(v);
     chiudiBanner();
-    if (v === 'si') { caricaPixel(); mostraMappe(); }
+    if (v === 'si') { caricaPixel(); caricaGA(); mostraMappe(); }
     else if (prima === 'si') { cancellaCookieMeta(); location.reload(); }
   }
 
@@ -134,6 +204,6 @@ var PIXEL_ID = '';
 
   /* ---------- all'apertura della pagina ---------- */
   var scelta = leggi();
-  if (scelta === 'si') { caricaPixel(); mostraMappe(); }
+  if (scelta === 'si') { caricaPixel(); caricaGA(); mostraMappe(); }
   else if (scelta === null) { apriBanner(); }
 })();
