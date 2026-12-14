@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="a1 a2 a3 a4 a5 a6 a7 a8 a9">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -106,9 +106,10 @@
   /* risultati: catene di tre blocchetti collegati */
   .catene{display:grid;gap:30px;margin-top:6px}
   .catena{position:relative;display:grid;gap:14px}
-  .catena::before{content:"";position:absolute;left:22px;top:24px;bottom:24px;width:2px;background:linear-gradient(var(--petrolio-chiaro),#7FB6BB)}
   .anello{position:relative;margin-left:44px;border-radius:14px;padding:13px 16px;font-size:15.5px;line-height:1.5}
-  .anello::before{content:"";position:absolute;left:-28px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;border:2px solid var(--petrolio-chiaro)}
+  .anello::before{content:"";position:absolute;z-index:2;box-sizing:border-box;left:-28px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;border:2px solid var(--petrolio-chiaro)}
+  /* tratto di linea dal puntino di ogni blocchetto al puntino del successivo (centro a 23px dal bordo) */
+  .anello:not(:last-child)::after{content:"";position:absolute;z-index:1;left:-22px;width:2px;top:50%;bottom:-35px;background:linear-gradient(var(--petrolio-chiaro),#7FB6BB)}
   .anello small{display:block;font-family:'Montserrat',sans-serif;font-weight:600;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;opacity:.8}
   .anello--ris{background:var(--petrolio);color:#fff}
   .anello--ris b{font-family:'Manrope',sans-serif;font-weight:400;font-size:21px;line-height:1.2}
@@ -124,7 +125,10 @@
   details.anello summary::after{content:"+";font-family:'Manrope',sans-serif;font-size:20px;font-weight:400;letter-spacing:0;line-height:1;color:var(--petrolio-chiaro);transition:transform .25s}
   details.anello[open] summary::after{transform:rotate(45deg)}
   details.anello .testo-anello{padding:0 16px 13px;font-size:15.5px;line-height:1.5;cursor:auto}
-  details.anello::before{top:21px;margin-top:0}
+  details.anello::before{top:20px;margin-top:-7px}
+  details.anello:not(:last-child)::after{top:20px}
+  .anello--perche::before{left:-29px;top:19px}
+  .anello--perche:not(:last-child)::after{left:-23px;top:19px}
 
   /* galleria (da completare) */
   .galleria{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
@@ -285,6 +289,84 @@
   .striscia-prezzo .dett{font-size:14.5px;line-height:1.5;color:var(--testo);margin:0}
   .striscia-prezzo .dett + .dett{margin-top:4px}
   @media (min-width:900px){.striscia-prezzo .cifra{font-size:48px;padding-right:32px}.striscia-prezzo .sp-int{gap:0 32px}.striscia-prezzo .dett{font-size:15.5px}}
+
+  /* =========================================================
+     ANIMAZIONI (ogni numero è attivo con la classe aN su <html>)
+     ========================================================= */
+  .freccia{display:none}
+  #barra{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:var(--petrolio-chiaro);transform:scaleX(0);transform-origin:left;display:none}
+  html.a8 #barra{display:block}
+
+  @media (prefers-reduced-motion:no-preference){
+    @keyframes sale{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    @keyframes scrivi{from{clip-path:inset(-30% 100% -30% 0)}to{clip-path:inset(-30% -5% -30% 0)}}
+    @keyframes fotoEntra{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}
+
+    /* 1 · apertura */
+    html.a1 .hero-foto img{animation:fotoEntra 2.6s cubic-bezier(.2,.7,.2,1) both}
+    html.a1 .hero-logo{animation:sale .9s .1s both}
+    html.a1 .titolo .riga1{animation:sale .9s .35s both}
+    html.a1 .titolo .riga2{animation:sale .9s .55s both}
+    html.a1 .titolo .riga3{animation:scrivi 1.5s .95s cubic-bezier(.45,.05,.35,1) both}
+    html.a1 .sottotitolo{animation:sale .9s 1.6s both}
+    html.a1 .durata{animation:sale .9s 1.75s both}
+    html.a1 .hero .pulsante{animation:sale .9s 1.9s both}
+
+    /* 2 · comparsa morbida durante lo scorrimento */
+    html.a2 .rv{opacity:0;transform:translateY(18px);transition:opacity .85s ease var(--d,0s),transform .85s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+    html.a2 .rv.vis{opacity:1;transform:none}
+
+    /* 3 · frecce disegnate a mano */
+    html.a3 .frecce li::before{display:none}
+    html.a3 .freccia{display:block;position:absolute;left:0;top:-4px;width:36px;height:26px;overflow:visible}
+    html.a3 .frecce li:nth-child(2) .freccia{transform:rotate(-6deg) scaleY(.92)}
+    .freccia path{fill:none;stroke:#1F7A85;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+    .freccia path:nth-child(1){transition:stroke-dashoffset .9s cubic-bezier(.5,0,.3,1) calc(var(--d,0s) + .25s)}
+    .freccia path:nth-child(2){transition:stroke-dashoffset .45s ease-out calc(var(--d,0s) + 1.1s)}
+    .frecce li.vis .freccia path{stroke-dashoffset:0}
+
+    /* 4 · catene dei risultati che si collegano */
+    html.a4 .catena .anello::before{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+    html.a4 .catena .anello:nth-child(1)::before{transition-delay:.1s}
+    html.a4 .catena .anello:nth-child(2)::before{transition-delay:.75s}
+    html.a4 .catena .anello:nth-child(3)::before{transition-delay:1.4s}
+    html.a4 .catena .anello:not(:last-child)::after{transform:scaleY(0);transform-origin:top;transition:transform .6s ease-in-out}
+    html.a4 .catena .anello:nth-child(1)::after{transition-delay:.3s}
+    html.a4 .catena .anello:nth-child(2)::after{transition-delay:.95s}
+    html.a4 .catena.vis .anello::before{transform:scale(1)}
+    html.a4 .catena.vis .anello:not(:last-child)::after{transform:scaleY(1)}
+    html.a4 .catena .anello{opacity:0;transform:translateX(10px);transition:opacity .6s,transform .6s}
+    html.a4 .catena .anello:nth-child(2){transition-delay:.65s}
+    html.a4 .catena .anello:nth-child(3){transition-delay:1.3s}
+    html.a4 .catena.vis .anello{opacity:1;transform:none}
+
+    /* 5 · foto che si aprono e scorrono piano (parallasse) */
+    html.a5 .foto-sez{clip-path:inset(9% 7% 9% 7% round 18px);transition:clip-path 1.4s cubic-bezier(.2,.7,.2,1)}
+    html.a5 .foto-sez.vis{clip-path:inset(0 0 0 0 round 0px)}
+    html.a5 .foto-sez img{transform:translateY(var(--py,0%)) scale(1.12);will-change:transform}
+
+    /* 6 · confronti che arrivano dai due lati */
+    html.a6 .pal-col{opacity:0;transform:translateX(-26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+    html.a6 .pal-col--viso{transform:translateX(26px);transition-delay:.35s}
+    html.a6 .palestra.vis .pal-col{opacity:1;transform:none}
+    html.a6 .conf--lm{transition:box-shadow 1s ease .5s}
+    html.a6 .conf--lm.vis{box-shadow:0 18px 40px rgba(3,71,82,.28)}
+
+    /* 7 · corsivo che si scrive */
+    html.a7 .regalo .scritta{display:inline-block;clip-path:inset(-30% 100% -30% 0);transition:clip-path 1.6s cubic-bezier(.45,.05,.35,1) .3s}
+    html.a7 .regalo.vis .scritta{clip-path:inset(-30% -5% -30% 0)}
+
+    /* 9 · tocchi al passaggio del mouse (computer) */
+    @media (hover:hover){
+      html.a9 .pulsante{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+      html.a9 .pulsante:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(3,71,82,.28)}
+      html.a9 .tratto,html.a9 .conf,html.a9 .contatto,html.a9 .prima-nota{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,opacity .85s ease var(--d,0s)}
+      html.a9 .tratto:hover,html.a9 .conf:hover,html.a9 .contatto:hover,html.a9 .prima-nota:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(3,71,82,.14)}
+      html.a9 .contatto-ico{transition:transform .4s}
+      html.a9 .contatto:hover .contatto-ico{transform:scale(1.08)}
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -496,7 +578,7 @@
     <div class="occhiello">Offerta a tempo limitato</div>
     <h2>Offerta speciale pacchetto apertura</h2>
     <p class="sotto-off">Inizia il tuo percorso</p>
-    <p class="regalo">con un piccolo regalo da parte mia</p>
+    <p class="regalo"><span class="scritta">con un piccolo regalo da parte mia</span></p>
     <div class="offerta offerta--top">
       <div class="etichetta">Per i primi 5 acquisti</div>
       <div class="titolo-off">Pacchetto:<br>3 sedute + 1 omaggio</div>
@@ -538,5 +620,53 @@
 </footer>
 
 <script src="cookie.js"></script>
+
+<!-- ===== ANIMAZIONI ===== -->
+<div id="barra"></div>
+<script>
+(function(){
+  var H=document.documentElement;
+  /* frecce come disegno vero (per farle tracciare) */
+  document.querySelectorAll('.frecce li').forEach(function(li){
+    li.insertAdjacentHTML('afterbegin','<svg class="freccia" viewBox="0 0 40 28" aria-hidden="true"><path pathLength="1" d="M3 4c1.5 7.5 6 13.8 14.2 16.6 4.6 1.6 9.4 1.5 14.6.4"/><path pathLength="1" d="M26.4 15.6c2.3 1.9 4.4 3.6 6.6 5.6-2.6 1.1-5.1 2.4-7.4 4"/></svg>');
+  });
+
+  /* elementi che compaiono durante lo scorrimento */
+  var CONTENITORI='.tratto,.conf,.fascia,.prima-nota,.contatto,.offerta,.catena,.palestra,.forte--scheda';
+  var fade=[].slice.call(document.querySelectorAll('.sez .occhiello,.sez h2,.sez h3,.sez p,.segni li,.frecce li,.tratto,.conf,.fascia,.prima-nota,.contatto,.offerta,.sez .pulsante,.mappa,.striscia-prezzo .sp-int'))
+    .filter(function(el){return !(el.parentElement&&el.parentElement.closest(CONTENITORI))&&!el.closest('.regalo')&&!el.classList.contains('regalo')});
+  fade.forEach(function(el){el.classList.add('rv','oss')});
+  document.querySelectorAll('.catena,.palestra,.foto-sez,.regalo').forEach(function(el){el.classList.add('oss')});
+
+  /* piccolo ritardo a cascata tra fratelli che entrano insieme */
+  var io=new IntersectionObserver(function(entr){
+    var n=0;
+    entr.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target;
+      el.style.setProperty('--d',Math.min(n,5)*0.09+'s');n++;
+      el.classList.add('vis');io.unobserve(el);
+      setTimeout(function(){el.style.setProperty('--d','0s')},1800);
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+  document.querySelectorAll('.oss').forEach(function(el){io.observe(el)});
+
+  /* parallasse delle foto + linea di lettura */
+  var fermo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fotos=[].slice.call(document.querySelectorAll('.foto-sez')),barra=document.getElementById('barra'),coda=false;
+  function scorri(){
+    coda=false;var h=innerHeight;
+    if(!fermo&&H.classList.contains('a5'))fotos.forEach(function(f){
+      var r=f.getBoundingClientRect();if(r.bottom<0||r.top>h)return;
+      var p=(r.top+r.height/2-h/2)/(h/2+r.height/2);
+      f.style.setProperty('--py',(p*-5).toFixed(2)+'%');
+    });
+    var max=document.documentElement.scrollHeight-h;
+    barra.style.transform='scaleX('+(max>0?scrollY/max:0)+')';
+  }
+  addEventListener('scroll',function(){if(!coda){coda=true;requestAnimationFrame(scorri)}},{passive:true});
+  addEventListener('resize',scorri);scorri();
+})();
+</script>
 </body>
 </html>
